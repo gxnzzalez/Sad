@@ -12,7 +12,7 @@ Detrás de los dos puntos, **solo el dato**: sin la orden, sin la ruta y sin exp
 
 - A2 · Fichero con datos de alumnos que se ve en la web: alumnos-2026.csv
 - A2 · Contraseña del usuario profesor en la web: volante1
-- A2 · Versión del servicio que contesta sin contraseña en datos: Hydra v9.5 (c) 2023 by van Hauser/THC & David Maciejak
+- A2 · Versión del servicio que contesta sin contraseña en datos: 8.0.2
 
 ## Hallazgos
 
@@ -20,26 +20,28 @@ De más grave a menos (se ordenan moviendo filas enteras). La nota, con punto; l
 
 | ID | Máquina | Qué pasa | CVSS | Gravedad |
 |---|---|---|:-:|---|
-| H1 | 10.80.1.10 | 👀 Nginx dice su versión en la cabecera Server (nginx/1.26.3): el atacante sabe qué fallos buscar | 5.3 | Media |
-| H2 | 10.80.1.10 | Robot dice las carpeta que no quiere que se lean : El atacante buscara ahi lo primero |6.5 | Media |
+| H4 | 10.80.1.20 | Redis nos dice la version que utiliza que no tiene contraseña| 10 | Critical |
 | H3 | 10.80.1.10 | Hydra es capaz de descubrir la contraseña del profesor | 9.8 | Critical |
-| H4 | 10.80.1.20 | Redis nos dice la version que utiliza | 9.4 | Critical |
+| H2 | 10.80.1.10 | Robot dice las carpeta que no quiere que se lean : El atacante buscara ahi lo primero |6.5 | Media |
+| H1 | 10.80.1.10 | 👀 Nginx dice su versión en la cabecera Server (nginx/1.26.3): el atacante sabe qué fallos buscar | 5.3 | Media |
+
 
 ## Recomendaciones
 
 Una por hallazgo, en una línea: qué hay que cambiar.
 
 - H1: 👀 `server_tokens off;` en Nginx.
-- H2: ✍️
-- H3: ✍️
-- H4: ✍️
+- H2: `deny all`; denegamos rutas
+- H3: `MaxAuthTries`; en ssh, `PasswordAuthentication no`; en ssh, `bantime`; en fail2ban, `maxretry`; en fail2ban 
+- H4:  Configurarle una contraseña a redis y no dejarlo sin contraseña
 
 ## El IDS que propongo
 
-- Dónde: ✍️ (¿de red o de equipo? ¿qué vigilaría?)
-- Cómo detecta: ✍️ (¿firmas o anomalías?)
-- Qué hace: ✍️ (¿IDS o IPS? ¿qué arriesga la autoescuela con cada uno?)
+- Dónde: NIDS, antes de que entren en el problema nuestro IDS lo detectara en nuestra red.
+- Cómo detecta: anomalias, asi bloqueamos ataques de fuerza bruta y estamos preparados para nuevas tecnicas de hacking. Aunque asi estaremos menos protegidos contra ataques frecuentes, podremos enseñarle para que responda a ellos.
+- Qué hace: IDS, que nos avise, ya que al ponerlo por anomalias habra muchos falsos positivos, por lo que nosotros seremos los encargados de cortarlos.
 
 ## Resumen para la gerencia
 
-✍️ Tres o cuatro frases sin palabras técnicas: qué es lo más grave, qué puede pasar y qué hay que hacer primero.
+Vuestro sistemas tienen algunos errores en gestion de seguridad, tendreis que capar la version de vuestro servidor web nginx para evitar que descubran el software y ataquen la version. Debeis denegar rutas para evitar que se filtre vuestra informacion comprometida.
+Aunque lo mas importante es que asegureis las conexiones a la web para que no or roben los credenciales; y, establecer una contraseña en redis para evitar que entren sin contraseña ya que ahora mismo no hay.
