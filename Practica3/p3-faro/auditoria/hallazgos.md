@@ -10,9 +10,9 @@ La plataforma de teórica (balanceadores y nodos) **no** entra: se revisa aparte
 
 Detrás de los dos puntos, **solo el dato**: sin la orden, sin la ruta y sin explicaciones.
 
-- A2 · Fichero con datos de alumnos que se ve en la web: ✍️
-- A2 · Contraseña del usuario profesor en la web: ✍️
-- A2 · Versión del servicio que contesta sin contraseña en datos: ✍️
+- A2 · Fichero con datos de alumnos que se ve en la web: alumnos-2026.csv
+- A2 · Contraseña del usuario profesor en la web: volante1
+- A2 · Versión del servicio que contesta sin contraseña en datos: Hydra v9.5 (c) 2023 by van Hauser/THC & David Maciejak
 
 ## Hallazgos
 
@@ -21,9 +21,9 @@ De más grave a menos (se ordenan moviendo filas enteras). La nota, con punto; l
 | ID | Máquina | Qué pasa | CVSS | Gravedad |
 |---|---|---|:-:|---|
 | H1 | 10.80.1.10 | 👀 Nginx dice su versión en la cabecera Server (nginx/1.26.3): el atacante sabe qué fallos buscar | 5.3 | Media |
-| H2 | | ✍️ | | |
-| H3 | | ✍️ | | |
-| H4 | | ✍️ | | |
+| H2 | 10.80.1.10 | Robot dice las carpeta que no quiere que se lean : El atacante buscara ahi lo primero |6.5 | Media |
+| H3 | 10.80.1.10 | Hydra es capaz de descubrir la contraseña del profesor | 9.8 | Critical |
+| H4 | 10.80.1.20 | Redis nos dice la version que utiliza | 9.4 | Critical |
 
 ## Recomendaciones
 

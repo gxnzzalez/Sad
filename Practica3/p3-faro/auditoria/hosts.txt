@@ -4,4 +4,5 @@
 10.80.1.10 Puerto 80 con version nginx 1.26.3, Puerto 20 con version OpenSSH 10.0p2 Debian 7+deb13u4 (protocol 2.0)
 10.80.1.20 Puerto 22 con version OpenSSH 10.0p2 Debian 7+deb13u4 (protocol 2.0)       Paso 4 Puerto  6390 con version Redis key-value store
 
-
+# Paso 4, elpuerto 6390 no sale con -sV -n porque este comando solo mira los 1000 puertos comunes.
+ 
